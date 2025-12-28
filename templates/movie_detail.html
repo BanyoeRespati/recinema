@@ -1,0 +1,50 @@
+{% extends "base.html" %} {% block title %}{{ movie.title }} - Sistem Bioskop{%
+endblock %} {% block content %}
+<div class="row">
+  <div class="col-md-4">
+    {% if movie.poster %}
+    <img
+      src="{{ url_for('static', filename='images/' +
+      movie.poster) }}"
+      class="img-fluid rounded"
+      alt="{{ movie.title }}"
+    />
+    {% else %}
+    <div
+      class="bg-light d-flex align-items-center justify-content-center"
+      style="height: 400px"
+    >
+      <span class="text-muted">No Image</span>
+    </div>
+    {% endif %}
+  </div>
+  <div class="col-md-8">
+    <h1>{{ movie.title }}</h1>
+    <p class="lead">{{ movie.synopsis }}</p>
+    <ul class="list-group list-group-flush">
+      <li class="list-group-item"><strong>Genre:</strong> {{ movie.genre }}</li>
+      <li class="list-group-item">
+        <strong>Durasi:</strong> {{ movie.duration }} menit
+      </li>
+      <li class="list-group-item">
+        <strong>Rating:</strong> {{ "%.1f"|format(movie.rating) }}
+      </li>
+      <li class="list-group-item">
+        <strong>Tanggal Rilis:</strong> {{ movie.release_date }}
+      </li>
+    </ul>
+    <div class="mt-3">
+      <a href="{{ url_for('user_dashboard') }}" class="btn btn-secondary"
+        >Kembali</a
+      >
+      {% if session.role != 'admin' %}
+      <a
+        href="{{ url_for('book_ticket', movie_id=movie.id_movie) }}"
+        class="btn btn-success"
+        >Pesan Tiket</a
+      >
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

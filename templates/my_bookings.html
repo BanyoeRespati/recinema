@@ -1,0 +1,56 @@
+{% extends "base.html" %} {% block title %}Booking Saya - Sistem Bioskop{%
+endblock %} {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Riwayat Pemesanan Saya</h1>
+</div>
+
+{% if bookings %}
+<div class="table-responsive">
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID Booking</th>
+        <th>Film</th>
+        <th>Tanggal Booking</th>
+        <th>Jumlah Tiket</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for booking in bookings %}
+      <tr>
+        <td>{{ booking.id_booking }}</td>
+        <td>
+          {% if booking.poster %}
+          <img
+            src="{{ url_for('static', filename='images/' +
+      booking.poster) }}"
+            alt="{{ booking.title }}"
+            style="width: 50px; height: 50px; object-fit: cover"
+          />
+          {% endif %} {{ booking.title }}
+        </td>
+        <td>{{ booking.booking_date.strftime('%d %B %Y, %H:%M') }}</td>
+        <td>{{ booking.tickets }}</td>
+        <td>
+          <span
+            class="badge {% if booking.status == 'Confirmed' %}bg-success {% elif booking.status == 'Cancelled' %}bg-danger {% else %}bg-secondary{% endif %}"
+          >
+            {{ booking.status }}
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-center">Anda belum memiliki riwayat pemesanan.</p>
+{% endif %}
+
+<div class="text-center mt-3">
+  <a href="{{ url_for('user_dashboard') }}" class="btn btn-primary"
+    >Lihat Film Lainnya</a
+  >
+</div>
+{% endblock %}
